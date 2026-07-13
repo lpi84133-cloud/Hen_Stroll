@@ -1,0 +1,6 @@
+{
+  "dart.flutterProjectRoot": "${workspaceFolder}",
+  "dart.projectSearchDepth": 1,
+  "editor.formatOnSave": true,
+  "dart.lineLength": 100
+}

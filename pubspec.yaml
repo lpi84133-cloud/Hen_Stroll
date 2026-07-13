@@ -1,0 +1,55 @@
+name: henstrollgame
+description: "Hen Stroll - a casual endless runner farm game."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  webview_flutter: ^4.10.0
+  shared_preferences: ^2.3.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.1
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/Icon.png"
+  min_sdk_android: 21
+  adaptive_icon_background: "assets/Icon.png"
+  adaptive_icon_foreground: "assets/icon_fg_transparent.png"
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/Icon.png
+    - assets/Game_Name.webp
+    - assets/Vertical_Loading_Screen.webp
+    - assets/Horizontal_Loading_Screen.webp
+    - assets/chicken_asset.webp
+    - assets/farmer_asset.webp
+    - assets/bg1_asset.webp
+    - assets/bg2_asset.webp
+    - assets/bg3_asset.webp
+    - assets/dirt_asset.webp
+    - assets/egg_asset.webp
+    - assets/golden_egg_asset.webp
+    - assets/rainbow_egg_asset.webp
+    - assets/gold_coin_asset.webp
+    - assets/gray_rock_asset.webp
+    - assets/hay_bale_asset.webp
+    - assets/wooden_barrel_asset.webp
+    - assets/wooden_crate_asset.webp
+    - assets/farm_fence_asset.webp
