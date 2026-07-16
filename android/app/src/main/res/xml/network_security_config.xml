@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Network security policy — Hen Stroll.
+    Our own HTTPS endpoints (henstroll.com, Firebase, AppsFlyer) need
+    no special treatment. Cleartext is allowed globally because partner
+    push URLs and affiliate redirect chains frequently use HTTP; we
+    cannot control those external domains. All first-party API calls
+    in the Dart layer already use HTTPS via MimicClient.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system"/>
+        </trust-anchors>
+    </base-config>
+</network-security-config>

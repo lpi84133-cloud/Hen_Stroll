@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Android 12+ (API 31+) splash screen overrides.
+    windowSplashScreenAnimatedIcon MUST be an AdaptiveIconDrawable
+    (ic_splash_logo.xml) — flat PNGs are silently rejected on 12+.
+    Background must match the adaptive-icon background colour so the
+    transition to the loading screen is seamless.
+-->
+<resources>
+    <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <!-- Splash background — same dark tone as icon corners. -->
+        <item name="android:windowSplashScreenBackground">@color/launch_bg</item>
+        <!-- Icon shown centred on the splash — AdaptiveIconDrawable. -->
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash_logo</item>
+        <!-- Keep the window background consistent while Flutter warms up. -->
+        <item name="android:windowBackground">@color/launch_bg</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+
+    <style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">?android:colorBackground</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+</resources>

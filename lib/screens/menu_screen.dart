@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../analytics/insight.dart';
 import '../app_assets.dart';
 import '../game/game_screen.dart';
-import 'webview_screen.dart' show PrivacyPolicyScreen, SupportScreen;
+import 'info_stage.dart' show PrivacyPolicyScreen, SupportScreen;
 
 class MenuScreen extends StatefulWidget {
   const MenuScreen({super.key});
@@ -18,6 +19,7 @@ class _MenuScreenState extends State<MenuScreen> {
   @override
   void initState() {
     super.initState();
+    Insight.screen('menu');
     _loadBest();
   }
 

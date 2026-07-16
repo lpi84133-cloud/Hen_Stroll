@@ -1,9 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    Adaptive launcher icon — Hen Stroll.
+    background : solid brand colour (no PNG, no scaling artefacts).
+    foreground  : icon2 art inset 14 % so it fits inside every
+                  mask shape (circle, squircle, teardrop) without
+                  being clipped. Raise to 17-19 % if still clipped;
+                  lower to 10-12 % if art appears too small.
+-->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-  <background android:drawable="@drawable/ic_launcher_background"/>
-  <foreground>
-      <inset
-          android:drawable="@drawable/ic_launcher_foreground"
-          android:inset="16%" />
-  </foreground>
+    <background android:drawable="@color/launch_bg"/>
+    <foreground>
+        <inset
+            android:drawable="@drawable/ic_launcher_art"
+            android:inset="14%"/>
+    </foreground>
 </adaptive-icon>

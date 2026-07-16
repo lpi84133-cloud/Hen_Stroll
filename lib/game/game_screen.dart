@@ -6,6 +6,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../analytics/insight.dart';
 import '../app_assets.dart';
 
 enum ObstacleKind { fence, hay, crate, barrel, rock }
@@ -90,6 +91,7 @@ class _GameScreenState extends State<GameScreen>
       DeviceOrientation.portraitDown,
     ]);
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+    Insight.screen('game');
     _loadEverything();
   }
 
@@ -137,6 +139,7 @@ class _GameScreenState extends State<GameScreen>
   }
 
   void _restart() {
+    Insight.event('game_retry');
     _startRun();
     setState(() {});
   }
@@ -290,8 +293,12 @@ class _GameScreenState extends State<GameScreen>
     _running = false;
     _gameOver = true;
     if (mounted) setState(() {});
+    Insight.event('game_over');
+    Insight.tag('game_score', '$_score');
+    Insight.tag('game_distance', '${_distance.floor()}');
     if (_score > _best) {
       _best = _score;
+      Insight.event('game_new_best');
       final prefs = await SharedPreferences.getInstance();
       await prefs.setInt('best_score', _best);
       if (mounted) setState(() {});

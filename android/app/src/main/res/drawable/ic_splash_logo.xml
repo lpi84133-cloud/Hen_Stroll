@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Android 12+ splash animated-icon (windowSplashScreenAnimatedIcon).
+    Must be AdaptiveIconDrawable — a flat PNG is silently ignored on
+    API 31+ and the system falls back to the launcher icon which may
+    look clipped under a circle mask.
+    Matches ic_launcher.xml exactly so the splash icon == launcher icon.
+-->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/launch_bg"/>
+    <foreground>
+        <inset
+            android:drawable="@drawable/ic_launcher_art"
+            android:inset="14%"/>
+    </foreground>
+</adaptive-icon>
